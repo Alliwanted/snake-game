@@ -1,9 +1,20 @@
+import random
 import pygame
 
 try:
-    from src.config import SCREEN_WIDTH, SCREEN_HEIGHT, SNAKE_SPEED, BLACK
+    from src.config import SCREEN_WIDTH, SCREEN_HEIGHT, CELL_SIZE, SNAKE_SPEED, BLACK
 except ModuleNotFoundError:
-    from config import SCREEN_WIDTH, SCREEN_HEIGHT, SNAKE_SPEED, BLACK
+    from config import SCREEN_WIDTH, SCREEN_HEIGHT, CELL_SIZE, SNAKE_SPEED, BLACK
+
+
+def generate_random_food_position():
+    max_cols = (SCREEN_WIDTH - CELL_SIZE) // CELL_SIZE
+    max_rows = (SCREEN_HEIGHT - CELL_SIZE) // CELL_SIZE
+
+    food_x = random.randint(0, max_cols) * CELL_SIZE
+    food_y = random.randint(0, max_rows) * CELL_SIZE
+
+    return (food_x, food_y)
 
 
 class Game:
@@ -13,6 +24,9 @@ class Game:
         pygame.display.set_caption("Snake Game")
         self.clock = pygame.time.Clock()
         self.running = True
+
+        self.food_pos = generate_random_food_position()
+        print("Сгенерированные координаты еды:", self.food_pos)
 
     def run(self):
         while self.running:
