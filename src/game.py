@@ -6,6 +6,8 @@ try:
 except ModuleNotFoundError:
     from config import SCREEN_WIDTH, SCREEN_HEIGHT, CELL_SIZE, SNAKE_SPEED, BLACK
 
+RED = (255, 0, 0)
+
 
 def generate_random_food_position():
     max_cols = (SCREEN_WIDTH - CELL_SIZE) // CELL_SIZE
@@ -35,6 +37,11 @@ class Game:
                     self.running = False
 
             self.screen.fill(BLACK)
+            pygame.draw.rect(
+                self.screen,
+                RED,
+                pygame.Rect(self.food_pos[0], self.food_pos[1], CELL_SIZE, CELL_SIZE),
+            )
             pygame.display.flip()
             self.clock.tick(SNAKE_SPEED)
 
