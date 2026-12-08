@@ -15,7 +15,9 @@ class Game:
 
         # Инициализация объектов игрового процесса
         self.snake = Snake()
-        self.food_pos = generate_random_food_position()
+        self.food_pos = generate_random_food_position(
+            SCREEN_WIDTH, SCREEN_HEIGHT, CELL_SIZE, self.snake.body
+        )
         self.score = 0
         self.font = pygame.font.SysFont("Arial", 24)
 
@@ -45,10 +47,14 @@ class Game:
             if [next_head_x, next_head_y] == list(self.food_pos):
                 grow_snake = True
                 self.score += 1
-                self.food_pos = generate_random_food_position()
+                self.food_pos = generate_random_food_position(
+                    SCREEN_WIDTH, SCREEN_HEIGHT, CELL_SIZE, self.snake.body
+                )
                 # Проверка, чтобы еда не заспавнилась внутри тела змейки
                 while list(self.food_pos) in self.snake.body:
-                    self.food_pos = generate_random_food_position()
+                    self.food_pos = generate_random_food_position(
+                        SCREEN_WIDTH, SCREEN_HEIGHT, CELL_SIZE, self.snake.body
+                    )
 
             self.snake.move(grow=grow_snake)
 
