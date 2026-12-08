@@ -2,10 +2,12 @@
 import pygame
 from src.config import CELL_SIZE
 
+
 class Snake:
     def __init__(self):
         # Начальная позиция змейки из 3-х сегментов (голова в точке 100, 100)
-        self.body = [,
+        self.body = [
+            [100, 100],
             [100 - CELL_SIZE, 100],
             [100 - (2 * CELL_SIZE), 100]
         ]
